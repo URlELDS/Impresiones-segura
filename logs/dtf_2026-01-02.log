@@ -1,0 +1,22 @@
+[2026-01-02 20:10:38] === INICIANDO PROCESO DTF ===
+[2026-01-02 20:10:38] ❌ Cantidad no especificada
+[2026-01-02 22:19:50] === INICIANDO PROCESO DTF ===
+[2026-01-02 22:19:50] 📥 ========================================
+[2026-01-02 22:19:50] 📥 Modelo: IMPDTFTEX
+[2026-01-02 22:19:50] 📥 Tipo DTF: textil
+[2026-01-02 22:19:50] 📥 Material: NO
+[2026-01-02 22:19:50] 📥 Ancho: 58
+[2026-01-02 22:19:50] 📥 Largo: 100
+[2026-01-02 22:19:50] 📥 Cantidad impresiones: 1
+[2026-01-02 22:19:50] 📥 Unidades: cm
+[2026-01-02 22:19:50] 📥 Personalizado: SÍ
+[2026-01-02 22:19:50] 📥 Descripción: rt ygerayregrdgdfgdgsagredfgdsr...
+[2026-01-02 22:19:50] 📁 Archivo: Array, Tamaño: Array, Error: Array
+[2026-01-02 22:19:50] 📊 Datos calculados:
+[2026-01-02 22:19:50] 📊 Ancho: 58 cm
+[2026-01-02 22:19:50] 📊 Largo: 100 cm
+[2026-01-02 22:19:50] 📊 Cantidad impresiones: 1
+[2026-01-02 22:19:50] 📊 Tamaño total: 0.58 m²
+[2026-01-02 22:19:50] 📊 Formato archivo: (1) 58 × 100 cm
+[2026-01-02 22:19:50] ✅ Tabla solicitudes_dtf creada
+[2026-01-02 22:19:50] ✅ Solicitud guardada ID: 1

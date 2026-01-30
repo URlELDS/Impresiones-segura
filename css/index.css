@@ -1,0 +1,1774 @@
+/* style.css */
+
+/* Variables CSS para una gestión de colores más sencilla */
+:root {
+    --primary-color: #2c3e50; /* Azul oscuro - casi negro, para títulos y texto importante */
+    --secondary-color: #e74c3c; /* Rojo para acentos, si es necesario, no usado directamente en formularios */
+    --text-color: #34495e; /* Gris oscuro para texto principal */
+    --background-color: #ecf0f1; /* Gris claro para el fondo general de la página */
+    --input-border-color: #bdc3c7; /* Gris suave para los bordes de los campos de entrada */
+    --input-focus-color: #3498db; /* Azul para el borde de los campos al enfocar */
+    --button-bg-color: #3498db; /* Azul vibrante para el fondo de los botones */
+    --button-hover-color: #2980b9; /* Azul más oscuro para el estado hover de los botones */
+    --error-color: #c0392b; /* Rojo para los mensajes de error */
+    --success-color: #2ecc71; /* Verde para mensajes de éxito (añadido para consistencia) */
+}
+
+/* Estilos generales del cuerpo de la página */
+body {
+    font-family: 'Roboto', sans-serif; /* Fuente principal para el texto */
+    background-color: var(--background-color); /* Color de fondo general */
+    margin: 0; /* Elimina el margen predeterminado del body */
+    display: flex; /* Habilita Flexbox para una estructura de página completa (header, main, footer) */
+    flex-direction: column; /* Coloca los elementos principales en una columna */
+    min-height: 100vh; /* Asegura que el body ocupe al menos el 100% de la altura de la ventana */
+    color: var(--text-color); /* Color de texto predeterminado */
+    padding: 0; /* Ya que el main-content-wrapper y login-container tienen su propio padding/margin */
+    box-sizing: border-box; /* Incluye padding y borde en el tamaño total del elemento */
+}
+
+/* Estilo del contenedor principal de los formularios (Login, Registro, Token) */
+.login-container {
+    background-color: #ffffff; /* Fondo blanco para el contenedor */
+    padding: 40px; /* Espaciado interno */
+    border-radius: 10px; /* Esquinas redondeadas */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Sombra suave para darle profundidad */
+    width: 100%; /* Ocupa el 100% del ancho disponible (hasta max-width) */
+    max-width: 400px; /* Ancho máximo para el contenedor del formulario */
+    text-align: center; /* Centra el texto dentro del contenedor (ej. títulos) */
+    margin: 40px auto; /* Centrarlo horizontalmente y dar espacio vertical */
+    box-sizing: border-box; /* Incluye padding en el ancho total */
+}
+
+/* Estilo para los títulos (h2) dentro de los formularios y las secciones */
+h2 {
+    font-family: 'Oswald', sans-serif; /* Fuente específica para los títulos */
+    color: var(--primary-color); /* Color oscuro para los títulos */
+    margin-bottom: 30px; /* Espacio inferior */
+    font-size: 2.2em; /* Tamaño de fuente */
+    text-transform: uppercase; /* Texto en mayúsculas */
+    letter-spacing: 1px; /* Espaciado entre letras */
+    text-align: center; /* Asegura el centrado de los títulos */
+}
+
+/* Estilo para el formulario */
+form {
+    display: flex; /* Habilita Flexbox para los elementos del formulario */
+    flex-direction: column; /* Coloca los elementos en una columna */
+    gap: 20px; /* Espacio entre los elementos del formulario (labels, inputs, botón) */
+}
+
+/* Estilo para el grupo de formulario (label + input) */
+.form-group {
+    text-align: left; /* Alinea el label y el input a la izquierda */
+}
+
+/* Estilo para las etiquetas de los campos */
+label {
+    display: block; /* Hace que la etiqueta ocupe su propia línea */
+    text-align: left; /* Asegura que el texto de la etiqueta esté a la izquierda */
+    margin-bottom: 5px; /* Espacio entre la etiqueta y el campo de entrada */
+    font-weight: bold; /* Texto en negrita */
+    color: var(--primary-color); /* Color de la etiqueta */
+}
+
+/* Estilo para los campos de entrada de texto, email y contraseña */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+    width: calc(100% - 20px); /* Ocupa el 100% del ancho del padre menos el padding horizontal */
+    padding: 12px 10px; /* Espaciado interno del campo */
+    border: 1px solid var(--input-border-color); /* Borde suave */
+    border-radius: 5px; /* Esquinas redondeadas */
+    font-size: 1em; /* Tamaño de fuente */
+    outline: none; /* Elimina el contorno azul al enfocar en algunos navegadores */
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transición suave al enfocar */
+    box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+}
+
+/* Estilo para los campos de entrada cuando están enfocados */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+    border-color: var(--input-focus-color); /* Color del borde al enfocar */
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); /* Sombra suave al enfocar */
+}
+
+/* Estilo para el botón de envío */
+input[type="submit"] {
+    background-color: var(--button-bg-color); /* Color de fondo del botón */
+    color: white; /* Color del texto del botón */
+    padding: 12px 25px; /* Espaciado interno */
+    border: none; /* Sin borde */
+    border-radius: 5px; /* Esquinas redondeadas */
+    font-size: 1.1em; /* Tamaño de fuente */
+    font-weight: bold; /* Texto en negrita */
+    cursor: pointer; /* Cambia el cursor al pasar por encima */
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Transiciones suaves para hover/active */
+    margin-top: 10px; /* Espacio superior */
+    letter-spacing: 0.5px; /* Espaciado entre letras */
+    text-transform: uppercase; /* Texto en mayúsculas */
+}
+
+/* Estilo para el botón de envío al pasar el mouse */
+input[type="submit"]:hover {
+    background-color: var(--button-hover-color); /* Color más oscuro al pasar el mouse */
+    transform: translateY(-2px); /* Pequeño efecto de levantamiento */
+}
+
+/* Estilo para el botón de envío al hacer clic */
+input[type="submit"]:active {
+    transform: translateY(0); /* Vuelve a la posición normal al hacer clic */
+}
+
+/* Estilo para los mensajes de error */
+.error-message {
+    color: var(--error-color); /* Color del texto de error */
+    background-color: rgba(192, 57, 43, 0.1); /* Fondo translúcido de error */
+    border: 1px solid var(--error-color); /* Borde de error */
+    padding: 10px; /* Espaciado interno */
+    border-radius: 5px; /* Esquinas redondeadas */
+    margin-bottom: 20px; /* Espacio inferior */
+    font-size: 0.95em; /* Tamaño de fuente */
+    text-align: center; /* Texto centrado */
+}
+
+/* Estilo para los mensajes de éxito */
+.success-message {
+    color: var(--success-color); /* Color del texto de éxito */
+    background-color: rgba(46, 204, 113, 0.1); /* Fondo translúcido de éxito */
+    border: 1px solid var(--success-color); /* Borde de éxito */
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    font-size: 0.95em;
+    text-align: center;
+}
+
+/* Estilos para enlaces secundarios (como "Regístrate aquí" o "Iniciar sesión") */
+.register-link, /* Clase usada en login.php */
+.return-link {  /* Clase usada en register.php y verify_token.php */
+    display: block; /* Para que ocupe su propia línea */
+    margin-top: 25px; /* Espacio superior */
+    font-size: 0.95em; /* Tamaño de fuente ligeramente más pequeño */
+    color: var(--text-color); /* Color de texto similar al general */
+    text-decoration: none; /* Quitamos el subrayado por defecto del párrafo */
+    transition: color 0.3s ease; /* Transición suave para el color del texto */
+}
+
+/* Estilo para el enlace (<a>) dentro de los párrafos secundarios */
+.register-link a,
+.return-link a {
+    color: var(--button-bg-color); /* Color azul similar al botón principal */
+    font-weight: bold; /* Texto en negrita */
+    text-decoration: none; /* Sin subrayado */
+    transition: color 0.3s ease; /* Transición suave para el color del enlace */
+}
+
+/* Estilo para el enlace al pasar el mouse */
+.register-link a:hover,
+.return-link a:hover {
+    color: var(--button-hover-color); /* Color más oscuro al pasar el mouse */
+    text-decoration: underline; /* Subrayado al pasar el mouse */
+}
+
+/* --- Estilos para el Encabezado --- */
+.header {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    box-sizing: border-box;
+    position: sticky; /* Para que el header se quede arriba al hacer scroll */
+    top: 0;
+    z-index: 1000;
+}
+
+.header .logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8em;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+}
+
+.header nav {
+    display: flex;
+    align-items: center; /* Alinea los elementos de navegación verticalmente */
+}
+
+.header nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.header nav a:hover {
+    color: var(--button-bg-color);
+}
+
+/* --- Estilos para el Menú Desplegable (Dropdown) --- */
+.dropdown {
+    position: relative;
+    display: inline-block;
+    margin-left: 20px; /* Asegura espacio si está al lado de otros enlaces de nav */
+}
+
+.dropdown .dropbtn {
+    cursor: pointer;
+    padding: 8px 15px; /* Ajusta el padding para que parezca más un botón si lo deseas */
+    border-radius: 5px;
+    /* Los estilos de .header nav a ya se aplican aquí */
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #f9f9f9;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+    z-index: 1;
+    right: 0; /* Alinea el dropdown a la derecha del botón "Mi Cuenta" */
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.dropdown-content a {
+    color: var(--text-color);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    margin-left: 0; /* Sobrescribe el margin-left de .header nav a para los ítems internos */
+    font-weight: normal; /* Sobrescribe el font-weight de .header nav a para los ítems internos */
+}
+
+.dropdown-content a:hover {
+    background-color: var(--button-bg-color);
+    color: white;
+}
+
+.dropdown-content.show {
+    display: block;
+}
+
+/* --- Estilos para la Página de Compra de Libros con Sidebar --- */
+
+/* Contenedor principal del contenido (sidebar + grid de productos) */
+.main-content-wrapper {
+    display: flex;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    width: 100%;
+    box-sizing: border-box;
+    flex-grow: 1; /* Permite que este contenedor ocupe el espacio restante en el body flex */
+}
+
+/* Estilo para el menú lateral (Sidebar) */
+.sidebar {
+    width: 250px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-right: 30px;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--primary-color);
+    font-size: 1.6em;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--background-color);
+    padding-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 10px;
+}
+
+.sidebar ul li a {
+    display: block;
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 8px 10px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: var(--button-bg-color);
+    color: white;
+}
+
+/* Contenedor para la cuadrícula de productos (el resto del espacio) */
+.product-listing {
+    flex-grow: 1;
+}
+
+/* Cuadrícula para mostrar los libros */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    justify-content: center;
+}
+
+/* Estilo para cada tarjeta de producto */
+.product-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 300px;
+    display: block;
+    object-fit: cover;
+    border-bottom: 1px solid var(--background-color);
+}
+
+.product-card-content {
+    padding: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card h3 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--primary-color);
+    margin-top: 10px;
+    margin-bottom: 5px;
+    font-size: 1.5em;
+    line-height: 1.2;
+}
+
+.product-card p.author {
+    color: var(--text-color);
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.product-card p.price {
+    font-size: 1.6em;
+    font-weight: bold;
+    color: var(--button-bg-color);
+    margin-top: auto;
+    margin-bottom: 15px;
+}
+
+/* Reutilizamos el estilo del botón submit para el botón "Añadir al Carrito" */
+.product-card .add-to-cart-btn {
+    background-color: var(--button-bg-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+    text-transform: uppercase;
+}
+
+.product-card .add-to-cart-btn:hover {
+    background-color: var(--button-hover-color);
+    transform: translateY(-2px);
+}
+
+.product-card .add-to-cart-btn:active {
+    transform: translateY(0);
+}
+
+/* --- Estilos para el Apartado "Mi Cuenta" --- */
+
+/* Contenedor principal de la sección de la cuenta */
+.account-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    box-sizing: border-box;
+    width: 100%;
+    flex-grow: 1; /* Permite que ocupe el espacio restante en el body flex */
+}
+
+/* Navegación dentro de "Mi Cuenta" (pestañas o enlaces laterales) */
+.account-nav {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.account-nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: bold;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    border: 1px solid var(--input-border-color);
+}
+
+.account-nav a:hover,
+.account-nav a.active {
+    background-color: var(--button-bg-color);
+    color: white;
+    border-color: var(--button-bg-color);
+}
+
+/* Contenido de cada sección (Perfil, Pedidos, etc.) */
+.account-section {
+    padding: 20px;
+    border-top: 1px solid var(--background-color);
+    margin-top: 20px;
+}
+
+.account-section h3 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--primary-color);
+    font-size: 1.8em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* Estilos para el formulario de perfil (reutiliza form-group y inputs) */
+.profile-form .form-group {
+    margin-bottom: 15px;
+}
+
+/* Estilos para la tabla de pedidos */
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.orders-table th,
+.orders-table td {
+    border: 1px solid var(--input-border-color);
+    padding: 12px;
+    text-align: left;
+}
+
+.orders-table th {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9em;
+}
+
+.orders-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+.orders-table tr:hover {
+    background-color: #e0e0e0;
+}
+
+/* Mensajes dentro del apartado de cuenta */
+.account-message {
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.account-message.info {
+    background-color: rgba(52, 152, 219, 0.1);
+    color: var(--button-bg-color);
+    border: 1px solid var(--button-bg-color);
+}
+
+/* --- Ajustes para el Carrito (cart.php) - Versión Final --- */
+
+/* Contenedor principal del carrito */
+/* Reutiliza .container si tu HTML ya tiene <div class="container">...</div> para el carrito */
+.container { 
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: #ffffff; /* Fondo blanco, como las tarjetas de producto */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* Sombra similar a los contenedores principales */
+    box-sizing: border-box;
+    width: 100%;
+}
+
+/* Título "Mi Carrito" (Asegúrate de que tu h2 del carrito esté dentro de .container) */
+.container h2 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-size: 2.2em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* Estilo para cada item individual en el carrito */
+.cart-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--background-color); /* Borde más suave */
+    margin-bottom: 15px;
+    gap: 20px; /* Espacio entre la imagen y los detalles */
+    position: relative; /* Para posicionar el botón de eliminar */
+}
+
+.cart-item:last-child {
+    border-bottom: none; /* No border for the last item */
+    margin-bottom: 0;
+}
+
+.cart-item img {
+    width: 100px; /* Tamaño de imagen un poco más grande */
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px; /* Esquinas más redondeadas */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08); /* Pequeña sombra en la imagen */
+    flex-shrink: 0; /* Evita que la imagen se encoja */
+}
+
+.item-details {
+    flex: 1; /* Permite que ocupe el espacio restante */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.item-title {
+    font-weight: bold;
+    font-size: 1.2em; /* Título un poco más grande */
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.item-price {
+    font-size: 1.1em;
+    font-weight: bold; /* Precio en negrita */
+    color: var(--button-bg-color); /* Color del botón para el precio */
+    margin-bottom: 10px;
+}
+
+.item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px; /* Espacio entre "Cantidad:" y el input */
+    font-size: 0.95em;
+    color: var(--text-color);
+}
+
+.item-quantity input[type="number"] {
+    width: 70px; /* Ancho ajustado para el input de cantidad */
+    padding: 8px 10px;
+    border: 1px solid var(--input-border-color);
+    border-radius: 5px;
+    font-size: 1em;
+    text-align: center;
+    transition: border-color 0.3s ease;
+}
+
+.item-quantity input[type="number"]:focus {
+    border-color: var(--input-focus-color);
+    outline: none;
+}
+
+/* Botón de eliminar (x) */
+.remove-item {
+    background: none; /* Fondo transparente */
+    color: var(--error-color); /* Color rojo de error */
+    border: none;
+    font-size: 1.8em; /* Más grande para que sea visible */
+    cursor: pointer;
+    padding: 5px;
+    position: absolute; /* Posicionamiento absoluto dentro del cart-item */
+    top: 10px;
+    right: 10px;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.remove-item:hover {
+    color: var(--secondary-color); /* Rojo más oscuro al pasar el ratón */
+    transform: scale(1.1); /* Ligero aumento de tamaño */
+}
+
+/* Subtotal */
+.subtotal {
+    text-align: right;
+    font-size: 1.5em; /* Más grande */
+    margin-top: 30px;
+    font-weight: bold;
+    color: var(--primary-color);
+    padding-top: 20px;
+    border-top: 2px solid var(--background-color); /* Separador más notorio */
+}
+
+/* Contenedor de botones de acción */
+.actions {
+    display: flex;
+    justify-content: flex-end; /* Alinear a la derecha */
+    gap: 15px; /* Espacio entre los botones */
+    margin-top: 30px;
+}
+
+/* Estilos para los botones "Seguir comprando" y "Descargar manuales" */
+.btn-shop, .btn-download {
+    padding: 12px 25px; /* Padding más generoso */
+    text-decoration: none;
+    font-size: 1.1em; /* Un poco más grandes */
+    font-weight: bold;
+    border-radius: 6px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    text-transform: uppercase; /* Texto en mayúsculas */
+    letter-spacing: 0.5px;
+    display: inline-block; /* Para que el padding y margen funcionen bien */
+}
+
+.btn-shop {
+    background-color: var(--button-bg-color); /* Azul principal */
+    color: white;
+    border: none;
+}
+
+.btn-shop:hover {
+    background-color: var(--button-hover-color); /* Azul oscuro al pasar el ratón */
+    transform: translateY(-2px);
+}
+
+.btn-download {
+    background-color: var(--success-color); /* Verde para descargar */
+    color: white;
+    border: none;
+}
+
+.btn-download:hover {
+    background-color: #218838; /* Verde oscuro al pasar el ratón */
+    transform: translateY(-2px);
+}
+
+/* Mensaje de carrito vacío */
+.empty-cart {
+    text-align: center;
+    font-size: 1.4em; /* Más grande y centrado */
+    color: var(--text-color);
+    padding: 50px 0;
+}
+
+.empty-cart a {
+    color: var(--button-bg-color); /* Color del enlace consistente */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.empty-cart a:hover {
+    color: var(--button-hover-color);
+    text-decoration: underline;
+}
+
+/* If you have the 'secondary-btn' class for the 'View' button in dashboard.php */
+.secondary-btn {
+    background-color: #6c757d; /* A gray color, for example */
+    color: white;
+    border: 1px solid #6c757d;
+}
+
+.secondary-btn:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* ==================================== */
+/* Swiper.js Carousel Styles */
+/* ==================================== */
+
+.swiper-container {
+    width: 100%;
+    height: 300px; /* Adjust height as needed */
+    margin-bottom: 30px; /* Space between carousel and rest of content */
+    position: relative; /* Important for navigation buttons positioning */
+}
+.swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f0f0; /* Slide background color */
+    text-align: center;
+    font-size: 24px;
+}
+.swiper-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover; /* or 'contain' if you prefer image to fit without cropping */
+}
+/* These are default Swiper styles, you can customize them */
+.swiper-button-next,
+.swiper-button-prev {
+    color: var(--primary-color); /* Using your primary color variable */
+}
+.swiper-pagination-bullet-active {
+    background-color: var(--button-bg-color); /* Using your button color variable */
+}
+
+/* --- Ajustes Responsivos Generales --- */
+@media (max-width: 768px) {
+    body {
+        padding: 10px; /* Reducir padding en pantallas pequeñas */
+    }
+
+    .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px 10px;
+    }
+    .header nav {
+        margin-top: 10px;
+        flex-direction: column; /* Apila los elementos de nav en columna */
+        align-items: center;
+    }
+    .header nav a {
+        margin: 5px 0; /* Ajusta margen para elementos apilados */
+    }
+    .dropdown {
+        width: 100%; /* Opcional: el dropdown ocupa todo el ancho disponible */
+        text-align: center; /* Centra el botón del dropdown */
+        margin: 5px 0; /* Ajusta margen para que no desplace */
+    }
+    .dropdown-content {
+        left: 50%; /* Centra el dropdown horizontalmente */
+        transform: translateX(-50%); /* Ajusta para el centrado */
+        right: auto; /* Deshace el right: 0; */
+    }
+    
+    .main-content-wrapper {
+        flex-direction: column; /* Apila el sidebar y el contenido en pantallas pequeñas */
+        padding: 0 10px;
+        margin: 20px auto;
+    }
+
+    .sidebar {
+        width: 100%; /* Sidebar ocupa todo el ancho */
+        margin-right: 0; /* Elimina el margen derecho */
+        margin-bottom: 30px; /* Espacio debajo del sidebar */
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Ajusta tamaño mínimo */
+        gap: 20px;
+    }
+
+    .account-container {
+        padding: 20px;
+        margin: 20px auto;
+    }
+    .account-nav {
+        flex-direction: column; /* Apila los enlaces de navegación */
+        gap: 10px;
+    }
+    .account-nav a {
+        width: calc(100% - 20px); /* Ocupa casi todo el ancho */
+        text-align: center;
+    }
+
+    /* Estilos para tablas responsivas en pantallas pequeñas */
+    .orders-table {
+        display: block;
+        overflow-x: auto; /* Permite scroll horizontal en tablas grandes */
+        white-space: nowrap; /* Evita que el contenido de la tabla se rompa en varias líneas */
+        -webkit-overflow-scrolling: touch; /* Suaviza el scroll en iOS */
+    }
+    .orders-table thead, .orders-table tbody, .orders-table th, .orders-table td, .orders-table tr {
+        display: block; /* Para apilar elementos de la tabla en pantallas pequeñas */
+    }
+    .orders-table thead tr {
+        position: absolute;
+        top: -9999px; /* Oculta el encabezado en pantallas pequeñas */
+        left: -9999px;
+    }
+    .orders-table tr {
+        border: 1px solid var(--input-border-color);
+        margin-bottom: 15px;
+    }
+    .orders-table td {
+        border: none;
+        border-bottom: 1px solid #eee;
+        position: relative;
+        padding-left: 50%; /* Espacio para el pseudo-elemento */
+        text-align: right;
+    }
+    .orders-table td:before { /* Pseudo-elemento para mostrar el nombre de la columna */
+        content: attr(data-label);
+        position: absolute;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        font-weight: bold;
+        text-align: left;
+        color: var(--primary-color);
+    }
+    
+    /* Media Query para responsividad del carrito (dentro de .container h2, etc.) */
+    .cart-item {
+        flex-direction: column; /* Apilar imagen y detalles en pantallas pequeñas */
+        align-items: flex-start; /* Alinear a la izquierda */
+        text-align: left;
+        padding: 15px; /* Ajusta el padding para móviles */
+    }
+
+    .cart-item img {
+        margin-right: 0;
+        margin-bottom: 15px; /* Espacio debajo de la imagen */
+    }
+
+    .remove-item {
+        position: absolute; /* Asegura el posicionamiento del botón de eliminar */
+        top: 15px;
+        right: 15px;
+        margin-left: 0;
+    }
+
+    .item-details {
+        width: 100%;
+    }
+
+    .actions {
+        flex-direction: column; /* Apilar botones */
+        align-items: stretch; /* Estirar botones a lo ancho */
+    }
+
+    .btn-shop, .btn-download {
+        width: 100%; /* Ocupar todo el ancho */
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-grid {
+        grid-template-columns: 1fr; /* Una columna en pantallas muy pequeñas */
+    }
+    .product-card {
+        margin: 0 auto; /* Centra la tarjeta si solo hay una columna */
+        max-width: 300px; /* Limita el ancho de las tarjetas individuales */
+    }
+}
+/* Estilos Generales */
+:root {
+    --primary-color: #007bff; /* Azul vibrante */
+    --secondary-color: #6c757d; /* Gris para textos secundarios */
+    --dark-blue: #051455; /* Azul oscuro para header/footer */
+    --light-grey: #f8f9fa; /* Gris muy claro para fondos */
+    --mid-grey: #e9ecef; /* Gris medio para bordes/separadores */
+    --white: #ffffff;
+    --text-color: #343a40; /* Color de texto principal */
+    --link-color: #007bff;
+    --hover-color: #0056b3;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+    --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    --border-radius: 8px;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--light-grey);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: var(--link-color);
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--hover-color);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Oswald', sans-serif;
+    color: var(--dark-blue);
+    margin-bottom: 15px;
+}
+
+h2 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    color: var(--dark-blue);
+}
+
+/* Header */
+.header {
+    background-color: var(--dark-blue);
+    color: var(--white);
+    padding: 5px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--box-shadow);
+}
+
+.header .logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--white);
+    text-transform: uppercase;
+}
+
+.header nav {
+    display: flex;
+    gap: 25px; /* Espacio entre los enlaces de navegación */
+    align-items: center;
+}
+
+.header nav a {
+    color: var(--white);
+    font-weight: 400;
+    font-size: 1.1em;
+    padding: 5px 0;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.header nav a:hover {
+    color: var(--primary-color);
+}
+
+/* Estilo para el subrayado al pasar el ratón (opcional) */
+.header nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    background: var(--primary-color);
+    left: 0;
+    bottom: -5px;
+    transition: width 0.3s ease;
+}
+
+.header nav a:hover::after {
+    width: 100%;
+}
+
+
+/* Dropdown para "Mi Cuenta" */
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropbtn {
+    background-color: transparent;
+    color: var(--white);
+    padding: 5px 0;
+    font-size: 1.1em;
+    font-weight: 400;
+    border: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.dropbtn:hover {
+    color: var(--primary-color);
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--white);
+    min-width: 160px;
+    box-shadow: var(--box-shadow);
+    z-index: 1;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    right: 0; /* Alinea el dropdown a la derecha del botón */
+    margin-top: 10px;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.dropdown-content a {
+    color: var(--text-color);
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    font-size: 1em;
+    transition: background-color 0.3s ease;
+}
+
+.dropdown-content a:hover {
+    background-color: var(--mid-grey);
+    color: var(--dark-blue);
+}
+
+.dropdown-content.show {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mensajes de Sesión (Éxito/Error) */
+.session-message {
+    padding: 15px;
+    margin: 20px auto;
+    border-radius: var(--border-radius);
+    text-align: center;
+    font-size: 1.1em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 800px;
+    animation: fadeIn 0.5s ease-out;
+}
+
+.session-message.success {
+    background-color: #d4edda; /* Verde claro */
+    color: var(--success-color);
+    border: 1px solid #c3e6cb;
+}
+
+.session-message.error {
+    background-color: #f8d7da; /* Rojo claro */
+    color: var(--error-color);
+    border: 1px solid #f5c6cb;
+}
+
+.session-message .close-message-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.5em;
+    cursor: pointer;
+    margin-left: 15px;
+    transition: transform 0.2s ease;
+}
+
+.session-message .close-message-btn:hover {
+    transform: scale(1.2);
+}
+
+.session-message.hidden {
+    opacity: 0;
+    height: 0;
+    padding: 0;
+    margin: 0 auto;
+    overflow: hidden;
+    transition: opacity 0.5s ease, height 0.5s ease, padding 0.5s ease, margin 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Main Content Wrapper (para sidebar y grid de productos) */
+.main-content-wrapper {
+    display: flex;
+    max-width: 1200px;
+    margin: 20px auto;
+    gap: 30px;
+    padding: 0 20px;
+}
+
+/* Sidebar */
+.sidebar {
+    flex: 0 0 250px; /* Ancho fijo para el sidebar */
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    align-self: flex-start; /* Se alinea al inicio y no se estira */
+}
+
+.sidebar h3 {
+    font-size: 1.5em;
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--mid-grey);
+    padding-bottom: 10px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 10px;
+}
+
+.sidebar ul li a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--text-color);
+    border-radius: 5px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-weight: 500;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* Product Listing / Grid */
+.product-listing {
+    flex-grow: 1; /* Ocupa el espacio restante */
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.product-listing h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--dark-blue);
+    font-size: 2.2em;
+    border-bottom: 2px solid var(--mid-grey);
+    padding-bottom: 15px;
+}
+
+.empty-message {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 1.2em;
+    color: var(--secondary-color);
+    padding: 20px;
+    background-color: var(--light-grey);
+    border-radius: var(--border-radius);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Columnas responsivas */
+    gap: 30px;
+}
+
+/* Product Card */
+.product-card {
+    background-color: var(--white);
+    border: 1px solid var(--mid-grey);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px; /* Altura fija para las imágenes */
+    object-fit: cover; /* Recorta la imagen para que quepa */
+    border-bottom: 1px solid var(--mid-grey);
+}
+
+.product-card-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Permite que el contenido se estire */
+}
+
+.product-card-content h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+    color: var(--dark-blue);
+    min-height: 2.8em; /* Evita que el diseño salte si el título es corto */
+}
+
+.product-card-content .author {
+    color: var(--secondary-color);
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    flex-grow: 1; /* Empuja el precio y el botón hacia abajo */
+}
+
+.product-card-content .price {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Botones (Añadir al Carrito / Descargar / Iniciar Sesión) */
+.add-to-cart-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    text-decoration: none; /* Para los <a> que usan esta clase */
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+.add-to-cart-btn:active {
+    transform: translateY(0);
+}
+
+/* Footer */
+.footer {
+    background-color: #051455;
+    color: var(--white);
+    text-align: center;
+    padding: 5px;
+    margin-top: 1px;
+    box-shadow: 0 -4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Carrito (cart.php) */
+.cart-container { /* Renombrado de .container a .cart-container para evitar conflictos si tienes otro .container */
+    max-width: 900px;
+    margin: 20px auto;
+    background-color: var(--white);
+    padding: 10px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.cart-container h2 {
+    text-align: center;
+    color: var(--dark-blue);
+    margin-bottom: 30px;
+}
+
+.empty-cart {
+    text-align: center;
+    font-size: 1.2em;
+    color: var(--secondary-color);
+    padding: 20px;
+    background-color: var(--light-grey);
+    border-radius: var(--border-radius);
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--mid-grey);
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid var(--mid-grey);
+}
+
+.cart-item .item-details {
+    flex-grow: 1;
+}
+
+.cart-item .item-title {
+    font-size: 1.2em;
+    font-weight: 600;
+    color: var(--dark-blue);
+    margin-bottom: 5px;
+}
+
+.cart-item .item-price {
+    color: var(--primary-color);
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.cart-item .item-quantity input[type="number"] {
+    width: 60px;
+    padding: 8px;
+    border: 1px solid var(--mid-grey);
+    border-radius: 5px;
+    text-align: center;
+    font-size: 1em;
+}
+
+.cart-item .remove-item {
+    background-color: var(--error-color);
+    color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    font-size: 1.2em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.cart-item .remove-item:hover {
+    background-color: #c82333; /* Rojo más oscuro */
+}
+
+.subtotal {
+    text-align: right;
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid var(--mid-grey);
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.btn-shop,
+.btn-download {
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+}
+
+.btn-shop {
+    background-color: var(--secondary-color);
+    color: var(--white);
+}
+
+.btn-shop:hover {
+    background-color: #5a6268; /* Gris más oscuro */
+    transform: translateY(-2px);
+}
+
+.btn-download {
+    background-color: var(--success-color);
+    color: var(--white);
+}
+
+.btn-download:hover {
+    background-color: #218838; /* Verde más oscuro */
+    transform: translateY(-2px);
+}
+
+
+/* Login/Register Page Styling (Ejemplo para .login-container) */
+.login-container,
+.register-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px;
+    background-color: var(--white);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+}
+
+.login-container h2,
+.register-container h2 {
+    margin-bottom: 25px;
+    color: var(--primary-color);
+    font-size: 2em;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-color);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: calc(100% - 20px); /* Ajusta el ancho para el padding */
+    padding: 10px;
+    border: 1px solid var(--mid-grey);
+    border-radius: 5px;
+    font-size: 1em;
+}
+
+.form-group input[type="text"]:focus,
+.form-group input[type="email"]:focus,
+.form-group input[type="password"]:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.btn-primary {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    margin-top: 20px;
+}
+
+.btn-primary:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+.form-links {
+    margin-top: 20px;
+    font-size: 0.95em;
+}
+
+.form-links a {
+    color: var(--link-color);
+}
+
+/* Responsividad básica (ajustes para pantallas más pequeñas) */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px;
+    }
+
+    .header nav {
+        margin-top: 15px;
+        flex-wrap: wrap; /* Permite que los enlaces se envuelvan */
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .header nav a, .dropbtn {
+        font-size: 1em;
+    }
+
+    .main-content-wrapper {
+        flex-direction: column;
+        padding: 0 10px;
+        margin: 15px auto;
+    }
+
+    .sidebar {
+        flex: auto; /* Ocupa todo el ancho */
+        margin-bottom: 20px;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+    }
+
+    .cart-container {
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .actions {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .btn-shop,
+    .btn-download {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .product-card-content h3 {
+        font-size: 1.2em;
+    }
+
+    .product-card-content .price {
+        font-size: 1.3em;
+    }
+
+    .add-to-cart-btn {
+        font-size: 1em;
+        padding: 10px 15px;
+    }
+}
+/* Product Listing / Grid */
+.product-listing {
+    flex-grow: 1; /* Ocupa el espacio restante */
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+.product-listing h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: var(--dark-blue);
+    font-size: 2.2em;
+    border-bottom: 2px solid var(--mid-grey);
+    padding-bottom: 15px;
+}
+
+.empty-message {
+    text-align: center;
+    margin-top: 50px;
+    font-size: 1.2em;
+    color: var(--secondary-color);
+    padding: 20px;
+    background-color: var(--light-grey);
+    border-radius: var(--border-radius);
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Columnas responsivas */
+    gap: 40px; /* Aumentamos el espacio entre los manuales a 40px */
+}
+
+/* Product Card */
+.product-card {
+    background-color: var(--white);
+    border: 1px solid var(--mid-grey); /* Mantenemos el borde */
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px; /* Altura fija para las imágenes */
+    object-fit: cover; /* Recorta la imagen para que quepa */
+    border-bottom: 1px solid var(--mid-grey);
+}
+
+.product-card-content {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Permite que el contenido se estire */
+}
+
+.product-card-content h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+    color: var(--dark-blue);
+    min-height: 2.8em; /* Evita que el diseño salte si el título es corto */
+}
+
+.product-card-content .author {
+    color: var(--secondary-color);
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    flex-grow: 1; /* Empuja el precio y el botón hacia abajo */
+}
+
+.product-card-content .price {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Botones (Añadir al Carrito / Descargar / Iniciar Sesión) */
+.add-to-cart-btn {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    background-color: var(--primary-color);
+    color: var(--white);
+    text-align: center;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.1em;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    text-decoration: none; /* Para los <a> que usan esta clase */
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-2px);
+}
+
+.add-to-cart-btn:active {
+    transform: translateY(0);
+}
+
+.cabecera {
+    width: 100px;
+    height: 75px; /* Altura fija para las imágenes */
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1em;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 10px;
+    padding: 20px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.5em;
+    color: #2c3e50;
+    margin-bottom: 40px;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 20px;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 20px;
+}
+
+.grid-item {
+    padding: 15px;
+    margin: 20px;
+
+}
+
+.service-box {
+    background-color: #e0e6ec;
+    margin: 20px;
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.service-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5em;
+    color: #34495e;
+    margin-top: 0;
+}
+
+.service-list {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin: 10px 0 0;
+}
+
+.service-list li {
+    margin-bottom: 5px;
+}
+
+/* Estilos para el contenedor del logo */
+.cabecera {
+    width: 120px;
+    height: 140px; 
+}
+
+/* Estilos para la imagen del logo */

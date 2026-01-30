@@ -1,0 +1,3727 @@
+/* ====================================================================
+   SOLICITUDES.CSS - ESTILOS CONSOLIDADOS Y OPTIMIZADOS
+   VERSIÓN MEJORADA
+   ==================================================================== */
+
+/* 🎨 Variables globales - Sistema de diseño unificado */
+:root {
+    /* Colores principales */
+    --primary-color: #051455;
+    --secondary-color: #6c757d;
+    --dark-blue: #051455;
+    --light-grey: #f8f9fa;
+    --white: #ffffff;
+    --background-color: #f4f6f9;
+    
+    /* Colores de UI */
+    --input-border-color: #ccc;
+    --input-focus-color: #007bff;
+    --button-bg-color: #007bff;
+    --button-hover-color: #0056b3;
+    --error-color: #dc3545;
+    --success-color: #28a745;
+    --warning-color: #ffc107;
+    
+    /* Sistema de capas */
+    --z-header: 1000;
+    --z-modal: 2000;
+    --z-whatsapp: 3000;
+    
+    /* Propiedades de diseño */
+    --border-radius: 12px;
+    --border-radius-sm: 8px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --box-shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.4);
+    --transition: 0.3s ease;
+}
+
+/* 🔹 Reset mejorado */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background: var(--background-color);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* 🔹 Header mejorado */
+.header {
+    background-image: url("../imagenes/logos/cabecera.png");
+    background-size: cover;
+    background-position: center;
+    color: var(--white);
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    width: 100%;
+    z-index: var(--z-header);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.header img {
+    height: 60px;
+    width: auto;
+    display: block;
+}
+
+.main-nav ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+}
+
+.main-nav ul li a {
+    color: var(--white);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 15px;
+    border-radius: 4px;
+    transition: background-color var(--transition);
+}
+
+.main-nav ul li a:hover,
+.main-nav ul li a:focus {
+    background-color: rgba(255,255,255,0.1);
+    outline: 2px solid rgba(255,255,255,0.3);
+}
+
+/* ==============================
+   CONTENIDO PRINCIPAL MEJORADO
+============================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    flex-grow: 1;
+    width: 100%;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: clamp(1.8rem, 4vw, 2.2rem);
+    padding-bottom: 5px;
+    border-bottom: 3px solid var(--button-bg-color);
+    display: block;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.1);
+}
+
+.formulario {
+    background: var(--white);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    border: 1px solid #000000;
+    box-shadow: var(--box-shadow);
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+/* 🔹 Sistema de formularios mejorado */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    font-weight: bold;
+    color: var(--primary-color);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 10px;
+    border: 1px solid var(--input-border-color);
+    border-radius: var(--border-radius-sm);
+    transition: border-color var(--transition), box-shadow var(--transition);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--input-focus-color);
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.2);
+    outline: none;
+}
+
+/* 🔹 Botones mejorados */
+.btn-solicitud {
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius-sm);
+    padding: 15px 30px;
+    font-size: 1.2em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    box-shadow: 0 4px 15px rgba(5, 20, 85, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 1rem;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-solicitud:hover {
+    background: linear-gradient(135deg, var(--dark-blue), var(--primary-color));
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(5, 20, 85, 0.4);
+}
+
+.btn-solicitud:active {
+    transform: translateY(-1px);
+}
+
+.btn-solicitud:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ==============================
+   SELECTOR DE DISEÑO MEJORADO   
+============================== */
+.selector-diseno-btn {
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: #fff;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    margin-top: 20px;
+    transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    border: none;
+    position: relative;
+}
+
+.selector-diseno-btn:hover {
+    background: linear-gradient(135deg, var(--dark-blue), var(--primary-color));
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+
+.selector-diseno-btn::before {
+    content: "👕";
+    font-size: 1.125rem;
+}
+
+/* 🔹 Modal mejorado */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: var(--z-modal);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px 20px;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.modal-contenido {
+    background: #fff;
+    margin: auto;
+    padding: 30px 35px;
+    border-radius: var(--border-radius);
+    max-width: 1300px;
+    width: 100%;
+    box-shadow: var(--box-shadow-lg);
+    position: relative;
+}
+
+/* Animación de entrada suave */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === TÍTULOS O CABECERAS === */
+.modal-contenido h2,
+.modal-contenido h3 {
+    color: var(--primary-color, #051455);
+    text-align: center;
+    margin-bottom: 15px;
+    border-bottom: 3px solid #0a2472; /* azul más fuerte */
+
+}
+
+.cerrar-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    cursor: pointer;
+    transition: color var(--transition);
+    background: none;
+    border: none;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cerrar-btn:hover,
+.cerrar-btn:focus {
+    color: var(--error-color);
+    outline: none;
+}
+
+/* 🔹 Opciones de diseño mejoradas */
+.opciones-diseno {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.opcion {
+    background: var(--light-grey);
+    border-radius: var(--border-radius);
+    padding: 18px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    border: 1px solid #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.opcion:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-color);
+}
+
+.opcion img {
+    width: 100%;
+    max-height: 180px;
+    object-fit: contain;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.opcion.sin-variantes {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.opcion.sin-variantes:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: #000;
+}
+
+.sin-stock-label {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: var(--error-color);
+    color: var(--white);
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75em;
+    font-weight: bold;
+    z-index: 1;
+}
+
+/* ==============================
+   SELECTORES DINÁMICOS MEJORADOS
+============================== */
+#opciones-dinamicas, #opciones-dinamicas-productos, #opciones-dinamicas-offset, #opciones-dinamicas-laser, #opciones-dinamicas-plotter, #opciones-dinamicas-sellos, #opciones-dinamicas-volantes_tripticos_tarjetas, #opciones-dinamicas-llaveros, #opciones-dinamicas-vinil, #opciones-dinamicas-boletos, #opciones-dinamicas-dtf {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border: 2px solid #e0e0e0;
+    border-radius: var(--border-radius);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    width: 100%;
+}
+
+.color-selector h3,
+.size-selector h3 {
+    color: var(--primary-color);
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.4em;
+    margin-bottom: 1.2rem;
+    text-align: center;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.color-options-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.color-option {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    cursor: pointer;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    position: relative;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.color-option:hover {
+    transform: scale(1.15);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.color-option.jaspe-option {
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+}
+
+.color-option.selected {
+    border-color: var(--input-focus-color);
+    box-shadow: 0 0 0 3px var(--input-focus-color), 0 4px 15px rgba(0, 123, 255, 0.3);
+    transform: scale(1.2);
+}
+
+.color-option.selected::after {
+    content: "✓";
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--primary-color);
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.size-selector {
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: var(--border-radius-sm);
+    border: 2px solid var(--light-grey);
+}
+
+.size-inputs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.size-input-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    background: var(--light-grey);
+    border-radius: var(--border-radius-sm);
+    border: 1px solid #ddd;
+    transition: all var(--transition);
+}
+
+.size-input-group:hover {
+    background: #e3f2fd;
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.size-input-group label {
+    font-weight: bold;
+    color: var(--dark-blue);
+    margin-bottom: 0.5rem;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.size-input-group input {
+    max-width: 120px;
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.total-container {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--primary-color), var(--dark-blue));
+    color: white;
+    border-radius: var(--border-radius-sm);
+    text-align: center;
+}
+
+#total-playeras {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ffeb3b;
+}
+
+/* ==============================
+   PERSONALIZACIÓN MEJORADA
+============================== */
+.checkbox-group {
+    border: 3px dashed var(--secondary-color);
+    border-radius: var(--border-radius);
+    padding: 25px 30px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.checkbox-group > label {
+    display: flex;
+    align-items: center;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: var(--dark-blue);
+    cursor: pointer;
+    background-color: var(--light-grey);
+    padding: 15px 20px;
+    border-radius: var(--border-radius-sm);
+    border-left: 5px solid var(--primary-color);
+    transition: all var(--transition);
+    margin-bottom: 5px;
+}
+
+.checkbox-group > label:hover {
+    background-color: #e3f2fd;
+    transform: translateX(5px);
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 15px;
+    transform: scale(1.4);
+    accent-color: var(--primary-color);
+}
+
+.checkbox-group input[type="file"],
+.checkbox-group textarea {
+    margin-top: 8px;
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-radius: var(--border-radius-sm);
+    transition: all var(--transition);
+}
+
+.checkbox-group input[type="file"] {
+    background-color: #f8f9fa;
+    border: 2px dashed #ccc;
+}
+
+.checkbox-group input[type="file"]:enabled:hover {
+    border-color: var(--primary-color);
+    background-color: #e3f2fd;
+}
+
+.checkbox-group textarea {
+    min-height: 120px;
+    resize: vertical;
+    border: 2px solid #ddd;
+    font-family: 'Roboto', sans-serif;
+}
+
+.checkbox-group textarea:enabled:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(5, 20, 85, 0.1);
+    background: #f8f9fa;
+}
+
+/* ==============================
+   NOTA Y FOOTER MEJORADOS
+============================== */
+.nota {
+    background-color: #fff3cd;
+    color: #856404;
+    padding: 20px;
+    border-radius: var(--border-radius);
+    border: 1px solid #ffeeba;
+    margin-top: 30px;
+    text-align: center;
+}
+
+.nota a {
+    color: var(--primary-color);
+    font-weight: bold;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+.nota a:hover {
+    color: var(--dark-blue);
+    text-decoration: underline;
+}
+
+.footer {
+    background-color: var(--dark-blue);
+    color: var(--white);
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: auto;
+}
+
+/* 🔹 Botón WhatsApp mejorado */
+.btn-wsp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform var(--transition);
+    z-index: var(--z-whatsapp);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-wsp:hover {
+    transform: scale(1.1);
+}
+
+.btn-wsp img {
+    width: 35px;
+    height: 35px;
+}
+
+/* ==============================
+   MEJORAS DE ACCESIBILIDAD
+============================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Mejora de foco para navegación por teclado */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--input-focus-color);
+    outline-offset: 2px;
+}
+
+/* ==============================
+   RESPONSIVIDAD MEJORADA
+============================== */
+@media (max-width: 1024px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .formulario {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    
+    .color-option {
+        width: 45px;
+        height: 45px;
+    }
+    
+    .size-inputs-grid {
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 0.8rem;
+    }
+    
+    .checkbox-group {
+        padding: 15px 20px;
+    }
+    
+    .modal-contenido {
+        padding: 20px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .color-option {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .size-inputs-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .btn-solicitud {
+        padding: 12px 20px;
+        font-size: 1.1em;
+    }
+    
+    .checkbox-group {
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    .opciones-diseno {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal {
+        padding: 20px 10px;
+    }
+}
+/* =============================================== */
+/* ESTILOS DE VALIDACIÓN Y ERRORES */
+/* =============================================== */
+
+.campo-error {
+    border: 2px solid #dc3545 !important;
+    background-color: #fff5f5 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+}
+
+.selector-diseno-btn.campo-error {
+    border-color: #dc3545 !important;
+    background-color: #fff5f5 !important;
+}
+
+.color-options-group.campo-error,
+.size-inputs-grid.campo-error {
+    border: 2px solid #dc3545 !important;
+    padding: 8px;
+    border-radius: 8px;
+    background-color: #fff5f5;
+}
+
+/* Estilos para la alerta general de errores */
+#alerta-errores {
+    background: #f8d7da;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 24px;
+    color: #721c24;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#alerta-errores h4 {
+    margin: 0 0 12px 0;
+    font-size: 1.1rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#alerta-errores h4::before {
+    content: "✗";
+    font-size: 1.2rem;
+}
+
+#alerta-errores ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+#alerta-errores li {
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+#alerta-errores button {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 16px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+#alerta-errores button:hover {
+    background: #c82333;
+}
+
+/* Estilos para campos requeridos no válidos */
+input:invalid,
+textarea:invalid,
+select:invalid {
+    border-color: #dc3545 !important;
+}
+
+/* Efecto de focus para campos con error */
+.campo-error:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.25) !important;
+}
+
+
+
+
+/* =============================================== */
+/* ESTILOS MINIMALISTAS PARA MENSAJES DE ERROR */
+/* =============================================== */
+
+.mensaje-error-campo {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 8px;
+    padding: 0;
+    font-weight: normal;
+    background: none;
+    border: none;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Estilo específico para el selector de diseño */
+.selector-diseno-btn + .mensaje-error-campo {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 8px;
+    padding: 0;
+    font-weight: normal;
+}
+
+/* Animación suave de aparición */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Estilo para el campo con error */
+.selector-diseno-btn.campo-error {
+    border: 2px solid #dc3545 !important;
+    background-color: #fff5f5 !important;
+}
+/* =============================================== */
+/* ESTILO EXACTO COMO LA IMAGEN */
+/* =============================================== */
+
+.mensaje-error-campo {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 8px;
+    font-family: Arial, sans-serif;
+    padding: 0;
+    margin-bottom: 0;
+    line-height: 1.4;
+}
+
+.selector-diseno-btn + .mensaje-error-campo {
+    color: #d32f2f;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 16px;
+}
+
+/* =============================================== */
+/* ESTILO MEJORADO PERO SIMPLE */
+/* =============================================== */
+
+.mensaje-error-campo {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 8px;
+    padding: 6px 0;
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.selector-diseno-btn + .mensaje-error-campo {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+    padding-left: 4px;
+}
+
+/* =============================================== */
+/* ESTILOS PARA GRUPO DE CHECKBOXES CON ERROR */
+/* =============================================== */
+
+.checkbox-group.campo-error {
+    border: 3px dashed #dc3545 !important;
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe6e6 100%) !important;
+    padding: 25px 30px !important;
+    position: relative;
+}
+
+.checkbox-group.campo-error::before {
+    content: "⚠️";
+    position: absolute;
+    top: -15px;
+    left: 20px;
+    background: #dc3545;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* Mensaje de error para el grupo completo de checkboxes */
+.checkbox-group + .mensaje-error-campo {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 10px;
+    padding: 12px 16px;
+    background: #f8d7da;
+    border-radius: 8px;
+    border-left: 5px solid #dc3545;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Estilo para labels de checkboxes cuando hay error general */
+.checkbox-group.campo-error > label {
+    color: #dc3545 !important;
+    border-left: 5px solid #dc3545 !important;
+    background-color: #ffe6e6 !important;
+}
+
+/* Efecto de pulso para el grupo de checkboxes con error */
+.checkbox-group.campo-error.pulse {
+    animation: pulse-error 2s ease-in-out;
+}
+/* =============================================== */
+/* ESTILOS PARA CHECKBOXES CON ANIMACIÓN ROJA */
+/* =============================================== */
+
+/* Grupo de checkboxes con error */
+.checkbox-group.campo-error {
+    border: 2px solid #dc3545 !important;
+    background-color: #fff5f5 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+    animation: pulse-error-strong 2s ease-in-out;
+}
+
+/* Labels de checkboxes cuando hay error */
+.checkbox-group.campo-error > label {
+    color: #dc3545 !important;
+    border-left: 5px solid #dc3545 !important;
+    background-color: #ffe6e6 !important;
+}
+
+/* Inputs de archivo con error */
+input[type="file"].campo-error {
+    border: 2px dashed #dc3545 !important;
+    background-color: #fff5f5 !important;
+    animation: pulse-error 1.5s ease-in-out;
+}
+
+input[type="file"].campo-error::file-selector-button {
+    background-color: #dc3545 !important;
+    color: white !important;
+    border: none !important;
+}
+
+/* Textareas con error */
+textarea.campo-error {
+    border: 2px solid #dc3545 !important;
+    background-color: #fff5f5 !important;
+    box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1) !important;
+    animation: pulse-error 1.5s ease-in-out;
+}
+
+/* Mensajes de error para checkboxes (igual que los demás) */
+.checkbox-group + .mensaje-error-campo {
+    color: #dc3545;
+    font-size: 14px;
+    margin-top: 8px;
+    padding: 0;
+    font-weight: 500;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Checkboxes individuales con error */
+input[type="checkbox"]:checked ~ input[type="file"].campo-error,
+input[type="checkbox"]:checked ~ textarea.campo-error {
+    border-color: #dc3545 !important;
+}
+/* Animaciones (si no las tienes ya) */
+@keyframes pulse-error {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+}
+
+@keyframes pulse-error-strong {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.9);
+    }
+    70% {
+        box-shadow: 0 0 0 20px rgba(220, 53, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+/* NOTA MEJORADA - SIMPLE PERO COMPLETA */
+.nota-mejorada {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 2px solid #dee2e6;
+    border-left: 5px solid #007bff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.nota-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.nota-icon {
+    font-size: 20px;
+    background: #007bff;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nota-header h3 {
+    color: #007bff;
+    margin: 0;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.instruccion {
+    color: #495057;
+    font-size: 1em;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+.whatsapp-text {
+    color: #25D366;
+    font-weight: 600;
+}
+
+.whatsapp-container {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.whatsapp-btn {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white !important;
+    padding: 12px 25px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    font-size: 1.1em;
+}
+
+.whatsapp-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+    background: linear-gradient(135deg, #128C7E, #25D366);
+}
+
+.wa-icon {
+    font-size: 1.2em;
+}
+
+.wa-text {
+    font-weight: 600;
+}
+
+.nota-pie {
+    color: #6c757d;
+    font-size: 0.9em;
+    text-align: center;
+    margin: 10px 0 0 0;
+    font-style: italic;
+}
+/* Estilos para el botón de carga */
+.btn-loading .spinner {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid #ffffff;
+    border-radius: 50%;
+    border-top-color: transparent;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.btn-solicitud:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+/* 🔐 Estilos para el indicador de usuario */
+.user-status-alert {
+    margin-bottom: 20px;
+}
+
+/* Estilos para mensajes de alerta */
+.alert {
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid transparent;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+    color: #856404;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+    color: #155724;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+}
+
+.contenedor-variantes {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.grid-variantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 15px;
+    justify-items: center;
+}
+
+.variante-item {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 6px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    background-color: #f8f9fa;
+}
+
+.variante-item:hover {
+    border-color: #051455;
+    background-color: #e9eefc;
+}
+
+.variante-item.selected {
+    border-color: #051455;
+    background-color: #dbe4ff;
+    box-shadow: 0 0 10px rgba(5, 20, 85, 0.3);
+}
+
+.variante-item img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* === VARIANTES CON IMAGEN E INPUT === */
+.titulo-variantes {
+    text-align: center;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin: 15px 0;
+}
+
+.grid-variantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    justify-items: center;
+    margin-top: 10px;
+}
+
+.variante-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 10px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.variante-item:hover {
+    transform: scale(1.05);
+    border-color: var(--primary-color);
+}
+
+.imagen-variante {
+    width: 100px;
+    height: 100px;
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-color: white;
+    border-radius: 8px;
+    margin-bottom: 8px;
+}
+
+/* Estilos para selección múltiple de colores - Diseño simple */
+.cantidad-color-container {
+    margin: 10px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border-left: 4px solid #007bff;
+}
+
+.resumen-colores {
+    margin: 25px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.resumen-header {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #495057;
+    font-weight: 600;
+}
+
+.resumen-detalles {
+    font-size: 14px;
+    color: #6c757d;
+    line-height: 1.5;
+}
+
+.sin-colores {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 10px;
+}
+
+/* Mejora visual para botones de color seleccionados */
+.color-option.selected {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+    border-color: #007bff !important;
+}
+
+/* Línea separadora */
+.separador {
+    height: 1px;
+    background: #dee2e6;
+    margin: 20px 0;
+    border: none;
+}
+
+/*////////////////////////////////////////////////////////////////////////////////////*/
+.input-cantidad-vertical {
+    text-align: center;
+}
+
+.input-cantidad-vertical label {
+    font-weight: bold;
+    color: #333;
+}
+
+.input-cantidad-vertical input {
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.input-cantidad-vertical input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.cantidad-color-container {
+    transition: all 0.3s ease;
+}
+
+/* =============================================== */
+/* ESTILOS PARA SELECTORES OFFSET - DISEÑO MINIMALISTA */
+/* =============================================== */
+
+/* Header minimalista */
+.header-minimalista {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.header-minimalista h1 {
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.subtitulo-minimalista {
+    color: var(--secondary-color);
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* Sección de cantidades minimalista */
+.cantidades-section-minimalista {
+    margin-bottom: 2rem;
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--input-border-color);
+    box-shadow: var(--box-shadow);
+}
+
+.titulo-cantidades-minimalista {
+    color: var(--primary-color);
+    margin: 0 0 1.5rem 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.cantidades-lista-minimalista {
+    border: 1px solid var(--input-border-color);
+    border-radius: var(--border-radius-sm);
+    overflow: hidden;
+    background: var(--white);
+}
+
+.cantidad-linea-minimalista {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--light-grey);
+    background: var(--white);
+    transition: background-color var(--transition);
+}
+
+.cantidad-linea-minimalista:hover {
+    background: var(--light-grey);
+}
+
+.cantidad-linea-minimalista:last-child {
+    border-bottom: none;
+}
+
+.cantidad-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cantidad-numero-minimalista {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 80px;
+}
+
+.cantidad-texto-minimalista {
+    color: var(--secondary-color);
+    font-size: 1rem;
+}
+
+.cantidad-radio-minimalista {
+    display: none;
+}
+
+.radio-label-minimalista {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all var(--transition);
+    margin-left: 1rem;
+}
+
+.radio-label-minimalista:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.radio-label-minimalista.seleccionada {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.radio-label-minimalista.seleccionada .radio-circulo {
+    width: 12px;
+    height: 12px;
+    background: var(--white);
+    border-radius: 50%;
+}
+
+/* Resumen minimalista - Recuadro centrado */
+.resumen-section-minimalista {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.resumen-card-minimalista {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--primary-color);
+    box-shadow: var(--box-shadow-lg);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.resumen-card-minimalista h2 {
+    color: var(--primary-color);
+    margin: 0 0 1.5rem 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.resumen-contenido-minimalista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.resumen-linea-minimalista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--light-grey);
+}
+
+.resumen-linea-minimalista:last-child {
+    border-bottom: none;
+}
+
+.resumen-linea-minimalista.total {
+    border-top: 2px solid var(--primary-color);
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    font-weight: bold;
+}
+
+.resumen-label {
+    color: var(--primary-color);
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: left;
+}
+
+.resumen-valor {
+    color: var(--dark-blue);
+    font-weight: 500;
+    font-size: 1rem;
+    text-align: right;
+}
+
+.resumen-linea-minimalista.total .resumen-valor {
+    color: var(--success-color);
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .cantidad-linea-minimalista {
+        padding: 1rem;
+    }
+    
+    .cantidad-info {
+        gap: 1rem;
+    }
+    
+    .cantidad-numero-minimalista {
+        font-size: 1.1rem;
+        min-width: 60px;
+    }
+    
+    .header-minimalista h1 {
+        font-size: 1.5rem;
+    }
+    
+    .resumen-card-minimalista {
+        padding: 1.5rem;
+        margin: 0 1rem;
+    }
+    
+    .resumen-linea-minimalista {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+    
+    .resumen-label,
+    .resumen-valor {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .cantidades-section-minimalista {
+        padding: 1.5rem;
+    }
+    
+    .cantidad-linea-minimalista {
+        padding: 0.8rem;
+    }
+    
+    .radio-label-minimalista {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .resumen-card-minimalista {
+        padding: 1.2rem;
+    }
+    
+    .resumen-card-minimalista h2 {
+        font-size: 1.2rem;
+    }
+    
+    .resumen-label,
+    .resumen-valor {
+        font-size: 0.9rem;
+    }
+}
+
+/* Estilos para sección de copias */
+.copias-section-minimalista {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.titulo-copias-minimalista {
+    color: #2c3e50;
+    margin-bottom: 10px;
+    font-size: 1.2em;
+}
+
+.subtitulo-copias-minimalista {
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+}
+
+.copias-lista-minimalista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.copia-linea-minimalista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.copia-linea-minimalista:hover {
+    border-color: #3498db;
+}
+
+.copia-info {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.copia-nombre-minimalista {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 4px;
+}
+
+.copia-descripcion-minimalista {
+    color: #7f8c8d;
+    font-size: 0.85em;
+}
+
+.radio-label-copias-minimalista {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-left: 15px;
+}
+
+.radio-circulo-copias {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #bdc3c7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.radio-label-copias-minimalista.seleccionada .radio-circulo-copias {
+    border-color: #27ae60;
+    background: #27ae60;
+}
+
+.radio-label-copias-minimalista.seleccionada .radio-circulo-copias::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+}
+
+.copia-radio-minimalista {
+    display: none;
+}
+
+
+/* =============================================== */
+/* ESTILOS PARA RADIO BUTTONS MINIMALISTAS (LÁSER) */
+/* =============================================== */
+
+.radio-label-minimalista,
+.radio-label-copias-minimalista {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+.radio-label-minimalista:hover,
+.radio-label-copias-minimalista:hover {
+    border-color: var(--primary-color);
+    transform: scale(1.1);
+}
+
+.radio-circulo,
+.radio-circulo-copias {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: transparent;
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+input[type="radio"]:checked + .radio-label-minimalista .radio-circulo,
+input[type="radio"]:checked + .radio-label-copias-minimalista .radio-circulo-copias {
+    background: var(--primary-color);
+    transform: scale(1.3);
+}
+
+.radio-label-minimalista.seleccionada,
+.radio-label-copias-minimalista.seleccionada {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(5, 20, 85, 0.4);
+}
+
+
+.tamanos-section-plotter, .ojillos-section-plotter, .cantidad-section-plotter {
+    margin-bottom: 2rem;
+}
+
+.titulo-tamanos-plotter, .titulo-ojillos-plotter, .titulo-cantidad-plotter {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #333;
+    font-weight: 600;
+}
+
+.tamano-linea-plotter, .ojillo-linea-plotter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.tamano-linea-plotter:hover, .ojillo-linea-plotter:hover {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+.resumen-card-plotter {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-left: 4px solid #007bff;
+}
+
+/* ===============================================
+   ESTILOS ESPECÍFICOS PARA LLAVEROS
+   =============================================== */
+
+/* Badge de llaveros */
+.badge-llaveros {
+    background: #3498db !important;
+}
+
+/* Sección de precios para llaveros */
+.cantidad-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.cantidad-info-left {
+    display: flex;
+    flex-direction: column;
+}
+
+.cantidad-info-right {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+}
+
+.precio-aprox-llaveros {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #27ae60;
+    line-height: 1.2;
+}
+
+.precio-unitario-llaveros {
+    font-size: 0.75rem;
+    color: #95a5a6;
+    margin-top: 0.125rem;
+}
+
+.nota-precios-llaveros {
+    background: #f8f9fa;
+    padding: 0.75rem 1rem;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    border-left: 3px solid #3498db;
+}
+
+.nota-icon {
+    font-size: 0.875rem;
+    color: #3498db;
+}
+
+.nota-precios-llaveros span {
+    font-size: 0.875rem;
+    color: #6c757d;
+    line-height: 1.4;
+}
+
+/* Ajustes específicos para llaveros en resumen */
+#resumen-precio-minimalista {
+    color: #27ae60;
+    font-weight: 700;
+}
+
+/* Responsive para llaveros */
+@media (max-width: 768px) {
+    .cantidad-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .cantidad-info-right {
+        text-align: left;
+    }
+}
+/* =============================================== */
+/* ESTILOS ESPECÍFICOS PARA SISTEMA DE VINIL */
+/* =============================================== */
+
+/* Badge para vinil */
+.badge-vinil {
+    display: inline-block;
+    background: linear-gradient(135deg, #6c757d, #495057) !important;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Dimensiones del diseño */
+.dimensiones-container {
+    display: flex;
+    gap: 20px;
+    margin: 15px 0;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.dimension-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.dimension-label {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.dimension-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* Indicador de corte */
+.badge-corte {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 10px 0;
+}
+
+.badge-corte.activo {
+    background: #28a745;
+    color: white;
+}
+
+.badge-corte.inactivo {
+    background: #6c757d;
+    color: white;
+}
+
+/* Requisitos de pedido */
+.requisitos-pedido {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 8px;
+    padding: 12px;
+    margin: 15px 0;
+}
+
+.requisito-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0;
+}
+
+.requisito-icon {
+    font-size: 16px;
+}
+
+.requisito-text {
+    font-size: 14px;
+    color: #856404;
+}
+
+/* Sistema de selección de colores con metros (similar al de bolsas) */
+.color-selector-metros {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+}
+
+.color-options-group-metros {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.color-option-metros-wrapper {
+    position: relative;
+}
+
+.color-option-metros {
+    width: 100%;
+    height: 70px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.color-option-metros.selected {
+    border-color: #007bff;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+    transform: translateY(-2px);
+}
+
+.color-option-metros:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.color-name-metros {
+    color: white;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Contenedor de metros */
+.metros-container {
+    margin-top: 10px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    animation: slideDown 0.3s ease;
+    display: none;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.metros-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.metros-label {
+    font-weight: bold;
+    color: #495057;
+    font-size: 14px;
+    text-align: center;
+}
+
+.metros-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.metros-input {
+    width: 100px;
+    padding: 10px;
+    text-align: center;
+    border: 2px solid #ced4da;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: border-color 0.3s;
+}
+
+.metros-input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.2);
+}
+
+.metros-btn {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #007bff;
+    background: white;
+    color: #007bff;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.metros-btn:hover {
+    background: #007bff;
+    color: white;
+}
+
+.metros-btn:active {
+    transform: scale(0.95);
+}
+
+.metros-display {
+    font-size: 14px;
+    color: #666;
+    font-weight: normal;
+    text-align: center;
+    padding: 8px;
+    background: #f8f9fa;
+    border-radius: 4px;
+    margin-top: 5px;
+}
+
+/* Totales */
+.metros-totales {
+    margin-top: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border: 2px solid #e9ecef;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.total-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+    min-width: 120px;
+}
+
+.total-label {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 5px;
+}
+
+.total-value {
+    font-size: 20px;
+    font-weight: bold;
+    color: #28a745;
+}
+
+.total-item.highlight .total-value {
+    color: #ffc107;
+}
+
+#total-colores-metros {
+    color: #007bff;
+}
+
+#total-metros-display {
+    color: #28a745;
+}
+
+/* Estilos para errores */
+.color-option-metros-wrapper.insufficient {
+    animation: shake 0.5s ease-in-out;
+}
+
+.color-option-metros-wrapper.insufficient .color-option-metros {
+    border-color: #dc3545 !important;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+    20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+/* Colores específicos para vinil */
+.solid-color-metros {
+    background-color: var(--color-solido, #cccccc);
+}
+
+.jaspe-color-metros {
+    background-blend-mode: multiply;
+}
+
+.default-color-metros {
+    background: linear-gradient(45deg, #cccccc, #999999);
+}
+
+.unknown-color-metros {
+    background: repeating-linear-gradient(
+        45deg,
+        #cccccc,
+        #cccccc 10px,
+        #999999 10px,
+        #999999 20px
+    );
+}
+
+/* Resumen específico para vinil */
+.resumen-section-metros {
+    margin: 25px 0;
+}
+
+.resumen-card-metros {
+    background: white;
+    border-radius: 12px;
+    border: 2px solid #007bff;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.resumen-contenido-metros {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.resumen-linea-metros {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.resumen-linea-metros:last-child {
+    border-bottom: none;
+}
+
+.resumen-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.resumen-valor {
+    font-weight: 500;
+    color: #212529;
+    text-align: right;
+    max-width: 60%;
+}
+
+.resumen-linea-metros.total-detalle .resumen-valor {
+    width: 100%;
+    text-align: left;
+}
+
+.detalle-color-linea {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    margin: 3px 0;
+    background: #f8f9fa;
+    border-radius: 4px;
+    border-left: 3px solid #007bff;
+}
+
+.detalle-color {
+    font-weight: 500;
+    color: #495057;
+}
+
+.detalle-metros {
+    font-weight: bold;
+    color: #28a745;
+}
+
+.resumen-linea-metros.nota {
+    background: #fff3cd;
+    padding: 10px;
+    border-radius: 6px;
+    margin-top: 10px;
+    border-left: 4px solid #ffc107;
+}
+
+.resumen-linea-metros.nota .resumen-valor {
+    color: #856404;
+}
+
+/* Mensajes de error para vinil */
+.error-message-colores {
+    color: #dc3545;
+    font-weight: bold;
+    margin-top: 10px;
+    font-size: 14px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Responsive para vinil */
+@media (max-width: 768px) {
+    .color-options-group-metros {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+    }
+    
+    .color-option-metros {
+        height: 60px;
+    }
+    
+    .metros-totales {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .total-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .dimensiones-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .dimension-item {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 480px) {
+    .color-options-group-metros {
+        grid-template-columns: 1fr;
+    }
+    
+    .metros-controls {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .metros-input {
+        width: 80%;
+        max-width: 150px;
+    }
+    
+    .resumen-linea-metros {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+    
+    .resumen-label,
+    .resumen-valor {
+        text-align: center;
+        max-width: 100%;
+    }
+}
+
+/* =============================================== */
+/* ESTILOS PARA HEADER MINIMALISTA (COMPATIBILIDAD) */
+/* =============================================== */
+
+.header-minimalista {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.header-minimalista h1 {
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+.header-minimalista h2 {
+    color: var(--primary-color);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.subtitulo-minimalista {
+    color: var(--secondary-color);
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* =============================================== */
+/* ESTILOS PARA RESUMEN MINIMALISTA (COMPATIBILIDAD) */
+/* =============================================== */
+
+.resumen-section-minimalista {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.resumen-card-minimalista {
+    background: var(--white);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    border: 2px solid var(--primary-color);
+    box-shadow: var(--box-shadow-lg);
+    max-width: 500px;
+    width: 100%;
+    text-align: center;
+}
+
+.resumen-card-minimalista h3 {
+    color: var(--primary-color);
+    margin: 0 0 1.5rem 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.resumen-contenido-minimalista {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.resumen-linea-minimalista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--light-grey);
+}
+
+.resumen-linea-minimalista:last-child {
+    border-bottom: none;
+}
+
+.resumen-linea-minimalista.total {
+    border-top: 2px solid var(--primary-color);
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    font-weight: bold;
+}
+
+.resumen-linea-minimalista.total .resumen-valor {
+    color: var(--success-color);
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.resumen-linea-minimalista .resumen-label {
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: left;
+}
+
+.resumen-linea-minimalista .resumen-valor {
+    color: var(--dark-blue);
+    font-weight: 500;
+    text-align: right;
+}
+
+/* =============================================== */
+/* ESTILOS PARA VINIL METROS CONTAINER (SISTEMA ANTERIOR) */
+/* =============================================== */
+
+.vinil-metros-container {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+}
+
+.vinil-metros-container h3 {
+    margin-bottom: 20px;
+    color: #495057;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.vinil-metros-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.vinil-metros-item {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.vinil-metros-item.has-metros {
+    border-color: #28a745;
+    background-color: #f8fff9;
+    box-shadow: 0 2px 5px rgba(40, 167, 69, 0.1);
+}
+
+.vinil-color-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.vinil-color-preview {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.vinil-color-details {
+    flex: 1;
+    min-width: 0;
+}
+
+.vinil-color-name {
+    display: block;
+    font-weight: 500;
+    color: #495057;
+    font-size: 14px;
+    margin-bottom: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.vinil-metros-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.vinil-metros-input-group {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.vinil-metros-btn {
+    width: 32px;
+    height: 32px;
+    background: #f8f9fa;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    color: #495057;
+    padding: 0;
+}
+
+.vinil-metros-btn:hover {
+    background: #e9ecef;
+    border-color: #adb5bd;
+}
+
+.vinil-metros-btn.decrement {
+    color: #dc3545;
+}
+
+.vinil-metros-btn.increment {
+    color: #28a745;
+}
+
+.vinil-metros-input {
+    flex: 1;
+    padding: 8px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    min-width: 0;
+}
+
+.vinil-metros-input:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+}
+
+.vinil-metros-display {
+    text-align: center;
+    font-size: 12px;
+    min-height: 18px;
+}
+
+.vinil-totales {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+    margin-top: 20px;
+}
+
+.vinil-totales .total-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.no-selection {
+    color: #6c757d;
+    font-style: italic;
+    font-size: 13px;
+}
+
+/* =============================================== */
+/* ESTILOS PARA COLORES (UTILIDADES) */
+/* =============================================== */
+
+/* Estilos generales para preview de colores */
+.color-preview {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #dee2e6;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Colores sólidos */
+.solid-color {
+    background-color: var(--color-hex, #cccccc);
+}
+
+/* Colores jaspeados */
+.jaspe-color {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-blend-mode: multiply;
+}
+
+/* Colores por defecto */
+.default-color {
+    background: linear-gradient(45deg, #cccccc, #999999);
+}
+
+.unknown-color {
+    background: repeating-linear-gradient(
+        45deg,
+        #cccccc,
+        #cccccc 10px,
+        #999999 10px,
+        #999999 20px
+    );
+}
+
+/* =============================================== */
+/* ANIMACIONES ADICIONALES */
+/* =============================================== */
+
+@keyframes pulse-error {
+    0% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(220, 53, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(220, 53, 69, 0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =============================================== */
+/* ESTILOS PARA ERROR MESSAGE */
+/* =============================================== */
+
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #f5c6cb;
+    margin: 15px 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+.error-message strong {
+    color: #721c24;
+}
+
+/* =============================================== */
+/* ESTILOS ADICIONALES PARA VINIL CON ALTURA */
+/* =============================================== */
+
+/* Información de altura en controles de metros */
+.altura-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.altura-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 14px;
+}
+
+.altura-display {
+    font-size: 13px;
+    color: #495057;
+    font-weight: 500;
+}
+
+.metros-display .altura-display {
+    display: block;
+    text-align: center;
+    line-height: 1.3;
+}
+
+/* Ajustes para el resumen con altura */
+.resumen-linea-metros .altura-label {
+    font-weight: normal;
+    color: #6c757d;
+}
+
+/* Ajustes responsivos para altura */
+@media (max-width: 480px) {
+    .altura-info {
+        flex-direction: column;
+        gap: 3px;
+    }
+    
+    .altura-display {
+        font-size: 12px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+/* ===============================================
+   ESTILOS MINIMALISTAS PARA BOLETOS UNIFICADOS
+=============================================== */
+
+/* Variables de color */
+:root {
+  --tombola-primario: #007bff;
+  --tombola-secundario: #3395ff;
+  --tombola-fondo: #ffffff;
+  --loteria-primario: #007bff;
+  --loteria-secundario: #3395ff;
+  --loteria-fondo: #ffffff;
+  --neutro-borde: #E5E7EB;
+  --neutro-texto: #374151;
+  --neutro-fondo: #F9FAFB;
+  --sombra-suave: 0 1px 3px rgba(0, 0, 0, 0.1);
+  --sombra-media: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --radio-borde: 12px;
+  --transicion-rapida: all 0.2s ease;
+}
+
+/* Header minimalista */
+.header-boletos-minimalista {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  padding: 0 1rem;
+}
+
+.badge-tipo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.badge-tipo.tombola {
+  background-color: #e7f1ff;
+  color: var(--tombola-primario);
+  border: 1px solid rgba(0, 123, 255, 0.2);
+}
+
+.badge-tipo.loteria {
+  background-color: var(--loteria-fondo);
+  color: var(--loteria-primario);
+  border: 1px solid rgba(5, 150, 105, 0.2);
+}
+
+.titulo-modelo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--neutro-texto);
+  margin: 0.5rem 0;
+  line-height: 1.2;
+}
+
+.subtitulo-minimalista {
+  color: #6B7280;
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Sección unificada */
+.seccion-unificada-boletos {
+  background: white;
+  border-radius: var(--radio-borde);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--sombra-suave);
+  border: 1px solid var(--neutro-borde);
+}
+
+.encabezado-seccion {
+  margin-bottom: 1.75rem;
+}
+
+.titulo-seccion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--neutro-texto);
+  margin: 0 0 0.5rem 0;
+}
+
+.descripcion-seccion {
+  color: #6B7280;
+  font-size: 0.95rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Input personalizado */
+.input-personalizado-wrapper {
+  margin-bottom: 1.75rem;
+}
+
+.input-group-minimalista {
+  background: var(--neutro-fondo);
+  border-radius: var(--radio-borde);
+  padding: 1.5rem;
+  border: 1px solid var(--neutro-borde);
+}
+
+.label-minimalista {
+  display: block;
+  font-weight: 600;
+  color: var(--neutro-texto);
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.input-wrapper-minimalista {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.input-minimalista {
+  flex: 1;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--neutro-borde);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: var(--transicion-rapida);
+  background: white;
+  font-family: inherit;
+}
+
+.input-minimalista:focus {
+  outline: none;
+  border-color: var(--tombola-primario);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+.sufijo-input {
+  position: absolute;
+  right: 1rem;
+  color: #6B7280;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.ayuda-minimalista {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: #6B7280;
+}
+
+/* Separador */
+.separador-minimalista {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.75rem 0;
+  color: #6B7280;
+  font-size: 0.875rem;
+}
+
+.linea-separador {
+  flex: 1;
+  height: 1px;
+  background: var(--neutro-borde);
+}
+
+/* Grid de opciones */
+.grid-opciones {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.opcion-unificada {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem;
+  background: white;
+  border: 2px solid var(--neutro-borde);
+  border-radius: var(--radio-borde);
+  cursor: pointer;
+  transition: var(--transicion-rapida);
+  position: relative;
+  overflow: hidden;
+}
+
+.opcion-unificada:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sombra-media);
+}
+
+.opcion-unificada.tombola:hover {
+  border-color: var(--tombola-primario);
+}
+
+.opcion-unificada.loteria:hover {
+  border-color: var(--loteria-primario);
+}
+
+.opcion-unificada.seleccionada {
+  border-color: var(--tombola-primario);
+  background: #e7f1ff; /* Azul muy claro para fondo seleccionado */
+  box-shadow: 0 4px 12px rgba(0, 123, 255, 0.15);
+}
+
+.opcion-unificada.loteria.seleccionada {
+  border-color: var(--loteria-primario);
+  background: var(--loteria-fondo);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.15);
+}
+
+.contenido-opcion {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.cantidad-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+}
+
+.numero {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--neutro-texto);
+  line-height: 1;
+}
+
+.opcion-unificada.seleccionada .numero {
+  color: var(--tombola-primario);
+}
+
+.opcion-unificada.loteria.seleccionada .numero {
+  color: var(--loteria-primario);
+}
+
+.unidad {
+  font-size: 0.875rem;
+  color: #6B7280;
+  margin-top: 0.25rem;
+  font-weight: 500;
+}
+
+.detalles-opcion {
+  flex: 1;
+}
+
+.badge-estandar,
+.badge-loteria {
+  display: inline-block;
+  padding: 0.375rem 0.875rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.badge-estandar {
+  background: #e7f1ff;
+  color: var(--tombola-primario);
+}
+
+.badge-loteria {
+  background: var(--loteria-fondo);
+  color: var(--loteria-primario);
+}
+
+.descripcion-corta {
+  font-size: 0.875rem;
+  color: #6B7280;
+  line-height: 1.4;
+}
+
+.config-loteria-minimalista {
+  font-size: 0.95rem;
+  color: var(--neutro-texto);
+  line-height: 1.4;
+}
+
+.config-loteria-minimalista .destacado {
+  font-weight: 600;
+  color: var(--loteria-primario);
+}
+
+.selector-opcion {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.circulo-selector {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--neutro-borde);
+  border-radius: 50%;
+  transition: var(--transicion-rapida);
+}
+
+.opcion-unificada.seleccionada .circulo-selector {
+  border-color: var(--tombola-primario);
+  background: var(--tombola-primario);
+  box-shadow: inset 0 0 0 4px white;
+}
+
+.opcion-unificada.loteria.seleccionada .circulo-selector {
+  border-color: var(--loteria-primario);
+  background: var(--loteria-primario);
+  box-shadow: inset 0 0 0 4px white;
+}
+
+/* Info lotería */
+.info-loteria-global {
+  margin-top: 1.5rem;
+}
+
+.tarjeta-info-loteria {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1rem;
+  background: var(--neutro-fondo);
+  border-radius: var(--radio-borde);
+  border: 1px solid var(--neutro-borde);
+  font-size: 0.875rem;
+  color: var(--neutro-texto);
+}
+
+.tarjeta-info-loteria .icono-info {
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.contenido-info p {
+  margin: 0;
+}
+
+/* Resumen minimalista */
+.resumen-minimalista {
+  margin-top: 2rem;
+}
+
+.tarjeta-resumen-minimalista {
+  background: white;
+  border-radius: var(--radio-borde);
+  overflow: hidden;
+  box-shadow: var(--sombra-media);
+  border: 1px solid var(--neutro-borde);
+}
+
+.tarjeta-resumen-minimalista.tombola {
+  border-top: 4px solid var(--tombola-primario);
+}
+
+.tarjeta-resumen-minimalista.loteria {
+  border-top: 4px solid var(--loteria-primario);
+}
+
+.encabezado-resumen {
+  padding: 1.5rem;
+  background: var(--neutro-fondo);
+  border-bottom: 1px solid var(--neutro-borde);
+}
+
+.titulo-resumen {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--neutro-texto);
+  margin: 0 0 0.25rem 0;
+}
+
+.subtitulo-resumen {
+  font-size: 0.875rem;
+  color: #6B7280;
+  margin: 0;
+}
+
+.cuerpo-resumen {
+  padding: 1.5rem;
+}
+
+.fila-resumen {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--neutro-fondo);
+}
+
+.fila-resumen:last-child {
+  border-bottom: none;
+}
+
+.fila-resumen.total {
+  padding-top: 1rem;
+  margin-top: 0.5rem;
+  border-top: 2px solid var(--neutro-fondo);
+}
+
+.etiqueta-resumen {
+  font-size: 0.95rem;
+  color: #6B7280;
+  font-weight: 500;
+}
+
+.valor-resumen {
+  font-size: 0.95rem;
+  color: var(--neutro-texto);
+  font-weight: 500;
+  text-align: right;
+}
+
+.valor-resumen.destacado {
+  font-weight: 600;
+  color: var(--tombola-primario);
+}
+
+.tarjeta-resumen-minimalista.loteria .valor-resumen.destacado {
+  color: var(--loteria-primario);
+}
+
+.valor-resumen.total {
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--tombola-primario);
+}
+
+.tarjeta-resumen-minimalista.loteria .valor-resumen.total {
+  color: var(--loteria-primario);
+}
+
+.badge-tipo-resumen {
+  padding: 0.375rem 0.875rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-tipo-resumen.tombola {
+  background: #e7f1ff;
+  color: var(--tombola-primario);
+}
+
+.badge-tipo-resumen.loteria {
+  background: var(--loteria-fondo);
+  color: var(--loteria-primario);
+}
+
+.placeholder-resumen {
+  color: #9CA3AF;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.separador-resumen {
+  height: 1px;
+  background: var(--neutro-fondo);
+  margin: 1rem 0;
+}
+
+/* Errores */
+.error-minimalista {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #FEF2F2;
+  border: 1px solid #FCA5A5;
+  border-radius: var(--radio-borde);
+  color: #DC2626;
+  margin-bottom: 1.5rem;
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.texto-error {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .seccion-unificada-boletos {
+    padding: 1.25rem;
+  }
+  
+  .grid-opciones {
+    grid-template-columns: 1fr;
+  }
+  
+  .contenido-opcion {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .cantidad-display {
+    flex-direction: row;
+    gap: 0.5rem;
+    min-width: auto;
+  }
+  
+  .numero {
+    font-size: 1.5rem;
+  }
+  
+  .unidad {
+    margin-top: 0;
+  }
+  
+  .input-group-minimalista {
+    padding: 1.25rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .grid-opciones {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Animación de selección */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+  100% { transform: scale(1); }
+}
+
+.opcion-unificada.seleccionada {
+  animation: pulse 0.3s ease;
+}
+
+/* ===============================================
+   ESTILOS ESPECÍFICOS PARA DTF
+   =============================================== */
+.file-list {
+    display: none;
+    margin-top: 10px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    border: 1px solid #dee2e6;
+}
+
+.file-upload-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+    display: inline-block;
+}
+
+.file-upload-btn:disabled {
+    background: #6c757d;
+    cursor: not-allowed;
+}
+
+.file-info {
+    margin-top: 5px;
+    color: #6c757d;
+    font-size: 12px;
+}
+
+#selected-files .file-item {
+    padding: 8px;
+    margin-bottom: 5px;
+    background: white;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.remove-file {
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    padding: 2px 8px;
+    cursor: pointer;
+    font-size: 12px;
+}
+/* Estilos específicos para el formulario DTF Textil */
+
+/* Estilos adicionales para los nuevos campos */
+.dtf-form-group {
+    margin-bottom: 20px;
+}
+
+.dtf-form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+
+.dtf-form-input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    transition: border-color 0.3s;
+}
+
+.dtf-form-input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.dtf-form-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+    .dtf-form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+.dtf-form-col {
+    flex: 1;
+}
+
+.dtf-dimension-inputs {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.dtf-dimension-inputs input {
+    flex: 1;
+}
+
+.dtf-dimension-separator {
+    color: #666;
+    font-weight: bold;
+}
+
+.dtf-info-text {
+    font-size: 14px;
+    color: #666;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+.dtf-max-size-warning {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+    padding: 10px;
+    border-radius: 5px;
+    margin-top: 10px;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.dtf-max-size-warning::before {
+    content: "⚠️";
+    font-size: 16px;
+}
+
+.dtf-tamano-actual {
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* Estilos para la selección de cantidad */
+.dtf-quantity-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dtf-quantity-btn {
+    width: 40px;
+    height: 40px;
+    border: 2px solid #007bff;
+    background-color: white;
+    color: #007bff;
+    font-size: 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    user-select: none;
+}
+
+.dtf-quantity-btn:hover {
+    background-color: #007bff;
+    color: white;
+}
+
+.dtf-quantity-btn:active {
+    transform: scale(0.95);
+}
+
+.dtf-quantity-input {
+    width: 80px;
+    text-align: center;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.dtf-quantity-input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+/* Estilos para las opciones dinámicas */
+.dtf-opciones-dinamicas {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    transition: all 0.3s ease;
+}
+
+.dtf-opciones-dinamicas:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.dtf-opcion-titulo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dtf-opcion-titulo::before {
+    content: "📐";
+    font-size: 20px;
+}
+
+.dtf-cantidad-titulo::before {
+    content: "🔢";
+}
+
+/* Estilos para la información del tamaño */
+.dtf-size-info {
+    background-color: #e8f4fd;
+    border: 1px solid #b6e0fe;
+    border-radius: 5px;
+    padding: 12px;
+    margin-top: 15px;
+}
+
+.dtf-size-info h4 {
+    margin-top: 0;
+    color: #0066cc;
+    font-size: 16px;
+}
+
+.dtf-size-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.dtf-size-detail {
+    background-color: white;
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #dee2e6;
+}
+
+.dtf-size-detail label {
+    font-size: 12px;
+    color: #666;
+    display: block;
+    margin-bottom: 3px;
+}
+
+.dtf-size-detail span {
+    font-weight: bold;
+    color: #333;
+}
+
+/* Estilos para el tipo de cantidad */
+.dtf-tipo-cantidad {
+    background-color: #f0f8ff;
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+}
+
+.dtf-tipo-cantidad select {
+    width: 100%;
+    max-width: 300px;
+}
+
+/* Estilos para las notas */
+.dtf-nota-cantidad {
+    margin-top: 15px;
+}
+
+.dtf-nota-cantidad textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* Estilos para los mensajes de error/success */
+.dtf-message {
+    padding: 12px 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+    font-weight: 500;
+}
+
+.dtf-error {
+    background-color: #fde8e8;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.dtf-success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.dtf-warning {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    color: #856404;
+}
+
+/* Estilos para los botones de acción */
+.dtf-action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.dtf-calculate-btn {
+    background-color: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.dtf-calculate-btn:hover {
+    background-color: #218838;
+    transform: translateY(-2px);
+}
+
+.dtf-reset-btn {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.dtf-reset-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Estilos para el cálculo de área */
+.dtf-area-calculation {
+    background-color: #f8f9fa;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.dtf-area-result {
+    font-size: 24px;
+    font-weight: bold;
+    color: #007bff;
+    margin: 10px 0;
+}
+
+.dtf-area-details {
+    font-size: 14px;
+    color: #666;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dtf-area-detail {
+    background-color: white;
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #dee2e6;
+}
+
+/* Estilos responsivos */
+@media (max-width: 480px) {
+    .dtf-quantity-selector {
+        flex-wrap: wrap;
+    }
+    
+    .dtf-dimension-inputs {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .dtf-dimension-separator {
+        transform: rotate(90deg);
+    }
+    
+    .dtf-opciones-dinamicas {
+        padding: 15px;
+    }
+}
